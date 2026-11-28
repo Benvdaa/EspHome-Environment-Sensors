@@ -96,8 +96,35 @@ sensor:
     type: seconds         
     name: Uptime Sensor 
 
-# ⬇ Text Sensor Information  #--------------------- ⬇ #
+
+# ⬇ Text Sensor Configuration  ⬇ #
 text_sensor:
+  # ⬇ Wifi informatie sensor ⬇ #
+  - platform: wifi_info
+    
+    ip_address: 
+      name: Wifi IP-adres
+      icon: mdi:ip-network
+    mac_address:
+      name: Wifi Mac-adres  # 
+      icon: mdi:folder-key-network-outline
+   # dns_address:
+   #  name: Wifi DNS Address
+   #  icon: mdi:ip-network
+    ssid:
+      name: Wifi Ssid  # 
+      icon: mdi:folder-key-network-outline
+    bssid:
+      name: Wifi Ssid Mac  # 
+      icon: mdi:folder-key-network-outline
+
+  
+  # ⬇ ESPHome Version information sensor ⬇ #
+  - platform: version
+    name: "ESPHome Version"     
+    hide_timestamp: true 
+        
+      
   - platform: version
     name: "ESPHome Version"
     hide_timestamp: true
