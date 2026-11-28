@@ -1,1 +1,95 @@
 
+
+# http://www.vanderaa-ict.com/
+# https://github.com/Benvdaa/-Esphome-Environment-Sensors
+#
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License version 3.0 as
+# published by the Free Software Foundation.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along
+# with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.txt>.
+#
+
+
+substitutions:
+  time_timezone: "Europe/Amsterdam"
+
+
+esphome:
+  name: d1_mini_esp8266
+  friendly_name: D1 Mini Esp8266
+
+esp8266:
+  board: d1_mini
+
+improv_serial:
+
+wifi:
+  #  auth expired errors work around:
+  # The amount of TX power for the WiFi interface from 8.5dB to 20.5dB. Default for ESP8266 is 20dB, 20.5dB might cause unexpected restarts.
+  #output_power: 8.5  
+  ap:
+
+web_server:
+  port: 80
+  version: 3
+  
+http_request:
+  verify_ssl: false
+  
+captive_portal:
+
+# ⬇ Enable logging ⬇ #
+logger:
+
+
+
+api:
+  id: ha_api
+  encryption: 
+
+
+ota:
+  - platform: esphome
+    id: ota_esphome
+
+
+# ⬇ Enable I2C Bus  #--------------------- ⬇ #
+i2c:
+  sda: GPIO04
+  scl: GPIO05
+  id: i2c_bus_a
+  scan: True
+  frequency: 400khz
+  #Found i2c device at address 0x24
+  #Found i2c device at address 0x3C
+
+
+
+#  restart button  #
+button:
+  - platform: restart
+    name: "Restart device"
+    entity_category: diagnostic
+
+# Factory Reset Switch from ESPHome v2022.09
+  - platform: factory_reset
+    name: "Restart with Factory Default Settings"
+    entity_category: diagnostic
+    disabled_by_default: True
+    
+# ⬇ Sensor Information  #--------------------- ⬇ #
+sensor:
+
+# ⬇ Text Sensor Information  #--------------------- ⬇ #
+text_sensor:
+  - platform: version
+    name: "ESPHome Version"
+    hide_timestamp: true
