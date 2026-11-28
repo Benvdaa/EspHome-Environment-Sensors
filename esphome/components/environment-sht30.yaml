@@ -37,3 +37,7 @@ sensor:
     
     update_interval: 10s         
         
+  - platform: absolute_humidity
+    name: "SHT30 Humidity Absolute"
+    temperature: sht30_temperature
+    humidity: sht30_humidity
