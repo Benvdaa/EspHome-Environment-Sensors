@@ -1,1 +1,39 @@
 
+
+
+  
+# Hardware: 
+  # Wemos Lolin ESP32-C3 mini / D1 mini
+  # BME280 i2c 0x76
+  # BME680 i2c 0x77
+  # BH1750 i2c 0x23
+  # SHT30  i2c 0x45
+
+
+   
+sensor:
+    # SHT30 Temp-Humidity Sensor
+  - platform: sht3xd
+    i2c_id: i2c_bus_a
+    heater_enabled: False
+    address: 0x45
+
+    temperature:
+      name: "SHT30 Temperature"
+      id: "sht30_temperature"
+      device_class: "temperature"
+      icon: "mdi:thermometer"  
+      accuracy_decimals: 2
+      filters: 
+        - offset: -2.6    
+
+    humidity:
+      name: "SHT30 Humidity"
+      id: "sht30_humidity"   
+      accuracy_decimals: 2   
+      device_class: "humidity"
+      icon: "mdi:water-percent"        
+      filters: 
+    
+    update_interval: 10s         
+        
