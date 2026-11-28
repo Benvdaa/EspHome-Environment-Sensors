@@ -85,8 +85,16 @@ button:
     entity_category: diagnostic
     disabled_by_default: True
     
-# ⬇ Sensor Information  #--------------------- ⬇ #
+# ⬇ Sensor Configuration  ⬇ #
 sensor:
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    icon: mdi:wifi
+    
+ # ⬇ Uptime informatie sensor ⬇ #
+  - platform: uptime
+    type: seconds         
+    name: Uptime Sensor 
 
 # ⬇ Text Sensor Information  #--------------------- ⬇ #
 text_sensor:
