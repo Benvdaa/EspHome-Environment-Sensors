@@ -21,6 +21,7 @@ substitutions:
 sensor:
     # BH1750FVI Ambient Light Sensor  
   - platform: bh1750
+    id: "bh1750_illuminance"
     name: "BH1750 Illuminance"
     device_class: "illuminance"
     icon: "mdi:brightness-5"    
