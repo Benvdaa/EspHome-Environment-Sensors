@@ -23,6 +23,7 @@ substitutions:
 
 # BME680 Minimal configuration with common sensors
 bme68x_bsec2_i2c:
+  id: bme680_bsec2_i2c
   address: 0x77
   model: bme680
   operating_age: 28d
