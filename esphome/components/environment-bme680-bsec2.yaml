@@ -98,7 +98,7 @@ sensor:
     temperature: bme680_temperature
     humidity: bme680_humidity
     state_class: "measurement" 
-    update_interval: 30s
+    # update_interval: 30s
 
 
   - platform: template
