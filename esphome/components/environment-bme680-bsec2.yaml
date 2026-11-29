@@ -8,7 +8,7 @@ substitutions:
   bme680_sample_rate: LP
   bme680_temperature_offset: 2.1
   bme680_humidity_offset: 0.0
-  
+  sealevelpressure: 1021.50
 
   
 # Hardware: 
@@ -102,7 +102,7 @@ sensor:
   - platform: template
     name: "BME680 Altitude"
     lambda: |-
-      const float STANDARD_SEA_LEVEL_PRESSURE = 1026.00; //in hPa, see note 1013.25 Schipholl 1026.0
+      const float STANDARD_SEA_LEVEL_PRESSURE = ${sealevelpressure}; //in hPa, see note 1013.25 Schipholl 1026.0
       return ((id(bme680_temperature).state + 273.15) / 0.0065) *
         (powf((STANDARD_SEA_LEVEL_PRESSURE / id(bme680_pressure).state), 0.190234) - 1); // in meter
     update_interval: 30s
