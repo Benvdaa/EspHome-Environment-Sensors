@@ -8,7 +8,7 @@ substitutions:
   bme680_sample_rate: LP
   bme680_temperature_offset: 2.1
   bme680_humidity_offset: 0.0
-  sealevelpressure: 1021.50
+  sealevelpressure: 1026.00
 
   
 # Hardware: 
@@ -98,6 +98,7 @@ sensor:
     temperature: bme680_temperature
     humidity: bme680_humidity
     state_class: "measurement" 
+    update_interval: 30s
 
 
   - platform: template
