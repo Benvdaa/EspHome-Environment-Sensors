@@ -100,13 +100,22 @@ sensor:
     state_class: "measurement" 
     # update_interval: 30s
 
+  - platform: homeassistant
+    entity_id: sensor.knmi_weer_luchtdruk
+    id: nap_pressure
+    name: "NAP druk"
+    unit_of_measurement: "Hpa"
+    device_class: "pressure"
+    state_class: "measurement" 
+    icon:  "mdi:gauge"  
+    internal: true
 
   - platform: template
     name: "BME680 Altitude"
     lambda: |-
       const float STANDARD_SEA_LEVEL_PRESSURE = ${sealevelpressure}; //in hPa, see note 1013.25 Schipholl 1026.0
       return ((id(bme680_temperature).state + 273.15) / 0.0065) *
-        (powf((STANDARD_SEA_LEVEL_PRESSURE / id(bme680_pressure).state), 0.190234) - 1); // in meter
+        (powf((id(nap_pressure).state / id(bme680_pressure).state), 0.190234) - 1); // in meter
     update_interval: 30s
     icon: 'mdi:signal'
     unit_of_measurement: 'm'
