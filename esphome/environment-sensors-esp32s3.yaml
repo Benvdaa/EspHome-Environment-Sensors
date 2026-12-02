@@ -31,6 +31,13 @@ esphome:
 # ⬇ ESP32 C3 board⬇ #
 #esp32:
  # board: esp32-c3-devkitm-1 
+# Board
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: arduino
+    #type: esp-idf
+  flash_size: 16MB  
   
 # To be able to get logs from the device via serial and api.
 logger:
