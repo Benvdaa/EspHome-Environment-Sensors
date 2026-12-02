@@ -24,7 +24,7 @@ esphome:
   comment: '${device_description}'
 
   project:
-    name: "vanderaa.Environment Sensor Esp32S3 Project"
+    name: "van der Aa.Environment Sensor Esp32S3 Project"
     version: "${project_version}"
   # min_version: 2025.10.0
 
