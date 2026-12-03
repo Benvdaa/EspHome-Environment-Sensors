@@ -98,6 +98,7 @@ sensor:
 
   - platform: absolute_humidity
     name: BME680 Absolute Humidity
+    id: bme680_absolute_humidity
     temperature: bme680_temperature
     humidity: bme680_humidity
     state_class: "measurement" 
