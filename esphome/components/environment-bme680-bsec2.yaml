@@ -102,6 +102,7 @@ sensor:
     temperature: bme680_temperature
     humidity: bme680_humidity
     state_class: "measurement" 
+    disabled_by_default: true # intentionally disabled, remove if you know what you are doing
     # update_interval: 30s
 
   - platform: homeassistant
