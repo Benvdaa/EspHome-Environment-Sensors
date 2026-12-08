@@ -117,6 +117,7 @@ sensor:
 
   - platform: template
     name: "BME680 Altitude"
+    id: bme690_altitude
     lambda: |-
       const float STANDARD_SEA_LEVEL_PRESSURE = ${sealevelpressure}; //in hPa, see note 1013.25 Schipholl 1026.0
       return ((id(bme680_temperature).state + 273.15) / 0.0065) *
@@ -124,7 +125,7 @@ sensor:
     update_interval: 30s
     icon: 'mdi:signal'
     unit_of_measurement: 'm'
-
+    disabled_by_default: true # intentionally disabled, remove if you know what you are doing
     
  
 
