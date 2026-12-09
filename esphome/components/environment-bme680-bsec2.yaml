@@ -76,7 +76,7 @@ sensor:
     co2_equivalent:
       id: "bme680_eco2"
       name: "BME680 CO2 Equivalent"
-      #device_class: "CO2"
+      device_class: "carbon_dioxide"
       state_class: "measurement"
       icon: "mdi:molecule-co2"
 
@@ -84,7 +84,7 @@ sensor:
       id: "bme680_bvoc"
       name: "BME680 Breath VOC Equivalent"
       state_class: "measurement"
-      #device_class: "CO2"
+      device_class: volatile_organic_compounds_parts 
       # icon: "mdi:test-tube"
       # icon: "mdi:radiator"
     
