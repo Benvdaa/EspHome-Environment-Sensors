@@ -1,1 +1,57 @@
 
+
+
+  
+# Hardware: 
+  # Wemos Lolin ESP32-C3 mini / D1 mini
+  # BME280 i2c 0x76
+  # BME680 i2c 0x77
+  # BH1750 i2c 0x23
+  # SHT30  i2c 0x45
+  # SGP30  i2c 0x58   (used with SHT30)
+
+
+   
+sensor:
+    ## ==== SGP30 eCO2-TVoc Sensor Example  === 
+  - platform: sgp30
+    # Serial Number: 40337897
+    # Serial Number: ## 40328878
+    # Product version: 0x22
+    eco2:
+      name: "SGP30 eCO2"
+      id: "sgp30_eco2"
+      accuracy_decimals: 1
+      device_class: 'carbon_dioxide'
+      state_class: 'measurement'
+    tvoc:
+      name: "SGP30 tVOC"
+      id: "sgp30_tvoc"
+      accuracy_decimals: 1
+      device_class: 'volatile_organic_compounds_parts'
+      state_class: 'measurement'
+
+    store_baseline: yes
+     
+     # Current eCO2 baseline: 0x893A, TVOC baseline: 0x8E11
+    # baseline:
+      # eco2_baseline: 0x893A
+      # tvoc_baseline: 0x8E11
+
+    compensation:
+      temperature_source: "sht30_temperature"
+      humidity_source: "sht30_humidity"
+
+    eco2_baseline:
+      name: "SGP30 eCO2 Baseline"  
+      id: "sgp30_eco2_baseline" 
+    tvoc_baseline:
+      name: "SGP30 tVOC Baseline"  
+      id: "sgp30_tvoc_baseline"
+     
+    # calculation_absolute_humidity: 
+     # name: "Absolute Humidity"  
+
+    i2c_id: i2c_bus_a
+    address: 0x58
+    update_interval: 3s 
